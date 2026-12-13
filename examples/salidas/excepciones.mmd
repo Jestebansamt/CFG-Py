@@ -1,0 +1,104 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L2: import io"]
+        f0n3["L5: def completo(a, b)"]
+        f0n4["L20: def raise_capturado(x)"]
+        f0n5["L29: def raise_sin_capturar(x)"]
+        f0n6["L35: def leer(texto)"]
+        f0n7["L41: completo(6, 3)"]
+        f0n8["L42: completo(1, 0)"]
+        f0n9["L43: completo(#34;a#34;, 1)"]
+        f0n10["L44: raise_capturado(-1)"]
+        f0n11["L45: raise_capturado(1)"]
+        f0n12["L46: print(raise_sin_capturar(4))"]
+        f0n13["L47: leer(#34;hola#34;)"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n4
+        f0n4 --> f0n5
+        f0n5 --> f0n6
+        f0n6 --> f0n7
+        f0n7 --> f0n8
+        f0n8 --> f0n9
+        f0n9 --> f0n10
+        f0n10 --> f0n11
+        f0n11 --> f0n12
+        f0n12 --> f0n13
+        f0n13 --> f0n1
+    end
+    subgraph f1["completo"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2["L6: try"]
+        f1n3["L7: r = a / b"]
+        f1n4["L8: print(#34;dividio#34;)"]
+        f1n5["L9: except ZeroDivisionError"]
+        f1n6["L10: print(#34;division por cero#34;)"]
+        f1n7["L11: except TypeError as e"]
+        f1n8["L12: print(#34;tipos#34;, type(e).#95;#95;name#95;#95;)"]
+        f1n9["L14: print(#34;sin errores#34;, r)"]
+        f1n10["L15: finally"]
+        f1n11["L16: print(#34;limpieza#34;)"]
+        f1n12["L17: print(#34;fin#34;)"]
+        f1n0 --> f1n2
+        f1n2 --> f1n3
+        f1n3 --> f1n4
+        f1n3 -->|"except ZeroDivisionError"| f1n5
+        f1n4 -->|"except ZeroDivisionError"| f1n5
+        f1n5 --> f1n6
+        f1n3 -->|"except TypeError"| f1n7
+        f1n4 -->|"except TypeError"| f1n7
+        f1n7 --> f1n8
+        f1n4 --> f1n9
+        f1n9 --> f1n10
+        f1n6 --> f1n10
+        f1n8 --> f1n10
+        f1n10 --> f1n11
+        f1n11 --> f1n12
+        f1n12 --> f1n1
+    end
+    subgraph f2["raise_capturado"]
+        f2n0(["ENTRY"])
+        f2n1(["EXIT"])
+        f2n2["L21: try"]
+        f2n3{"L22: if x #60; 0"}
+        f2n4["L23: raise ValueError(#34;negativo#34;)"]
+        f2n5["L24: print(#34;valido#34;)"]
+        f2n6["L25: except ValueError"]
+        f2n7["L26: print(#34;capturado#34;)"]
+        f2n0 --> f2n2
+        f2n2 --> f2n3
+        f2n3 -->|"True"| f2n4
+        f2n3 -->|"False"| f2n5
+        f2n4 -->|"except ValueError"| f2n6
+        f2n5 -->|"except ValueError"| f2n6
+        f2n6 --> f2n7
+        f2n5 --> f2n1
+        f2n7 --> f2n1
+    end
+    subgraph f3["raise_sin_capturar"]
+        f3n0(["ENTRY"])
+        f3n1(["EXIT"])
+        f3n2{"L30: if x #60; 0"}
+        f3n3["L31: raise ValueError(#34;negativo#34;)"]
+        f3n4["L32: return x"]
+        f3n0 --> f3n2
+        f3n2 -->|"True"| f3n3
+        f3n3 -->|"raise"| f3n1
+        f3n2 -->|"False"| f3n4
+        f3n4 -->|"return"| f3n1
+    end
+    subgraph f4["leer"]
+        f4n0(["ENTRY"])
+        f4n1(["EXIT"])
+        f4n2["L36: with io.StringIO(texto) as archivo"]
+        f4n3["L37: contenido = archivo.read()"]
+        f4n4["L38: print(contenido)"]
+        f4n0 --> f4n2
+        f4n2 --> f4n3
+        f4n3 --> f4n4
+        f4n4 --> f4n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

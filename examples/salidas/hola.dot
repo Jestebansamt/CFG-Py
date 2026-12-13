@@ -1,0 +1,57 @@
+digraph CFG {
+    charset="UTF-8";
+    rankdir=TB;
+    node [shape=box, fontname="Consolas"];
+    edge [fontname="Consolas"];
+    subgraph cluster_0 {
+        label="<module>";
+        f0n0 [label="ENTRY", shape=oval];
+        f0n1 [label="EXIT", shape=oval];
+        f0n2 [label="L4: def clasificar(numeros)", shape=box];
+        f0n3 [label="L25: print(clasificar([4, 0, 250, -1, 8]))", shape=box];
+        f0n4 [label="L26: print(clasificar([]))", shape=box];
+        f0n0 -> f0n2;
+        f0n2 -> f0n3;
+        f0n3 -> f0n4;
+        f0n4 -> f0n1;
+    }
+    subgraph cluster_1 {
+        label="clasificar";
+        f1n0 [label="ENTRY", shape=oval];
+        f1n1 [label="EXIT", shape=oval];
+        f1n2 [label="L5: total = 0", shape=box];
+        f1n3 [label="L6: for n in numeros", shape=diamond];
+        f1n4 [label="L7: if n < 0", shape=diamond];
+        f1n5 [label="L8: break", shape=box];
+        f1n6 [label="L9: elif n == 0", shape=diamond];
+        f1n7 [label="L10: total = total + 1", shape=box];
+        f1n8 [label="L12: total = total + n", shape=box];
+        f1n9 [label="L14: while total > 100", shape=diamond];
+        f1n10 [label="L15: total = total - 10", shape=box];
+        f1n11 [label="L17: try", shape=box];
+        f1n12 [label="L18: promedio = total / len(numeros)", shape=box];
+        f1n13 [label="L19: except ZeroDivisionError", shape=box];
+        f1n14 [label="L20: promedio = 0", shape=box];
+        f1n15 [label="L22: return promedio", shape=box];
+        f1n0 -> f1n2;
+        f1n2 -> f1n3;
+        f1n3 -> f1n4 [label="True"];
+        f1n4 -> f1n5 [label="True"];
+        f1n4 -> f1n6 [label="False"];
+        f1n6 -> f1n7 [label="True"];
+        f1n6 -> f1n8 [label="False"];
+        f1n7 -> f1n3;
+        f1n8 -> f1n3;
+        f1n3 -> f1n9 [label="False"];
+        f1n5 -> f1n9 [label="break"];
+        f1n9 -> f1n10 [label="True"];
+        f1n10 -> f1n9;
+        f1n9 -> f1n11 [label="False"];
+        f1n11 -> f1n12;
+        f1n12 -> f1n13 [label="except ZeroDivisionError"];
+        f1n13 -> f1n14;
+        f1n12 -> f1n15;
+        f1n14 -> f1n15;
+        f1n15 -> f1n1 [label="return"];
+    }
+}

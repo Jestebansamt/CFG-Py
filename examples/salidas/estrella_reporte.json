@@ -1,0 +1,59 @@
+{
+  "archivo": "estrella.py",
+  "funciones": [
+    {
+      "nombre": "<module>",
+      "linea": null,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "procesar_lotes",
+      "linea": 4,
+      "complejidad": 5,
+      "decisiones": 4,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "dividir_seguro",
+      "linea": 18,
+      "complejidad": 6,
+      "decisiones": 5,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "buscar",
+      "linea": 32,
+      "complejidad": 3,
+      "decisiones": 2,
+      "inalcanzables": [
+        {
+          "linea": 36,
+          "texto": "print(\"esto nunca se imprime\")"
+        },
+        {
+          "linea": 39,
+          "texto": "datos.clear()"
+        }
+      ],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "clasificar",
+      "linea": 42,
+      "complejidad": 3,
+      "decisiones": 2,
+      "inalcanzables": [],
+      "caminos_sin_return": [
+        {
+          "linea": 47,
+          "texto": "print(\"nota baja, sin clasificar\")"
+        }
+      ]
+    }
+  ]
+}

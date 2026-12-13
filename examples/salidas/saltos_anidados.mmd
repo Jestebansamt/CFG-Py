@@ -1,0 +1,72 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L4: def buscar(filas)"]
+        f0n3["L16: def externo_e_interno(n)"]
+        f0n4["L29: buscar([[1, -1, 2], [3, 0, 4]])"]
+        f0n5["L30: externo_e_interno(5)"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n4
+        f0n4 --> f0n5
+        f0n5 --> f0n1
+    end
+    subgraph f1["buscar"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2{"L5: for fila in filas"}
+        f1n3{"L6: for dato in fila"}
+        f1n4{"L7: if dato #60; 0"}
+        f1n5["L8: continue"]
+        f1n6{"L9: if dato == 0"}
+        f1n7["L10: break"]
+        f1n8["L11: print(dato)"]
+        f1n9["L12: print(#34;fin de fila#34;)"]
+        f1n10["L13: print(#34;fin#34;)"]
+        f1n0 --> f1n2
+        f1n2 -->|"True"| f1n3
+        f1n3 -->|"True"| f1n4
+        f1n4 -->|"True"| f1n5
+        f1n5 -->|"continue"| f1n3
+        f1n4 -->|"False"| f1n6
+        f1n6 -->|"True"| f1n7
+        f1n6 -->|"False"| f1n8
+        f1n8 --> f1n3
+        f1n3 -->|"False"| f1n9
+        f1n7 -->|"break"| f1n9
+        f1n9 --> f1n2
+        f1n2 -->|"False"| f1n10
+        f1n10 --> f1n1
+    end
+    subgraph f2["externo_e_interno"]
+        f2n0(["ENTRY"])
+        f2n1(["EXIT"])
+        f2n2{"L17: while n #62; 0"}
+        f2n3["L18: n = n - 1"]
+        f2n4{"L19: if n == 3"}
+        f2n5["L20: continue"]
+        f2n6{"L21: for i in range(n)"}
+        f2n7{"L22: if i == 1"}
+        f2n8["L23: break"]
+        f2n9{"L24: if n == 1"}
+        f2n10["L25: break"]
+        f2n11["L26: print(#34;listo#34;, n)"]
+        f2n0 --> f2n2
+        f2n2 -->|"True"| f2n3
+        f2n3 --> f2n4
+        f2n4 -->|"True"| f2n5
+        f2n5 -->|"continue"| f2n2
+        f2n4 -->|"False"| f2n6
+        f2n6 -->|"True"| f2n7
+        f2n7 -->|"True"| f2n8
+        f2n7 -->|"False"| f2n6
+        f2n6 -->|"False"| f2n9
+        f2n8 -->|"break"| f2n9
+        f2n9 -->|"True"| f2n10
+        f2n9 -->|"False"| f2n2
+        f2n2 -->|"False"| f2n11
+        f2n10 -->|"break"| f2n11
+        f2n11 --> f2n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

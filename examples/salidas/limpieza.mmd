@@ -1,0 +1,70 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L4: def con_comentarios(x)"]
+        f0n3["L14: def else_inutil(x)"]
+        f0n4["L24: def hasta_negativo(datos)"]
+        f0n5["L33: print(con_comentarios(4))"]
+        f0n6["L34: print(else_inutil(5), else_inutil(0))"]
+        f0n7["L35: hasta_negativo([1, 2, -1, 3])"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n4
+        f0n4 --> f0n5
+        f0n5 --> f0n6
+        f0n6 --> f0n7
+        f0n7 --> f0n1
+    end
+    subgraph f1["con_comentarios"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2["L6: return x #42; 2"]
+        f1n3["L7: print(#34;muerto#34;)"]:::inalcanzable
+        f1n4{"L10: for i in range(3)"}:::inalcanzable
+        f1n5["L11: print(i)"]:::inalcanzable
+        f1n0 --> f1n2
+        f1n2 -->|"return"| f1n1
+        f1n3 --> f1n4
+        f1n4 -->|"True"| f1n5
+        f1n5 --> f1n4
+        f1n4 -->|"False"| f1n1
+    end
+    subgraph f2["else_inutil"]
+        f2n0(["ENTRY"])
+        f2n1(["EXIT"])
+        f2n2["L15: try"]
+        f2n3["L16: return 10 / x"]
+        f2n4["L17: except ZeroDivisionError"]
+        f2n5["L18: print(#34;division por cero#34;)"]
+        f2n6["L20: print(#34;nunca: el try siempre retorna#34;)"]:::inalcanzable
+        f2n7["L21: return 0"]
+        f2n0 --> f2n2
+        f2n2 --> f2n3
+        f2n3 -->|"return"| f2n1
+        f2n3 -->|"except ZeroDivisionError"| f2n4
+        f2n4 --> f2n5
+        f2n6 --> f2n7
+        f2n5 --> f2n7
+        f2n7 -->|"return"| f2n1
+    end
+    subgraph f3["hasta_negativo"]
+        f3n0(["ENTRY"])
+        f3n1(["EXIT"])
+        f3n2{"L25: for d in datos"}
+        f3n3{"L26: if d #60; 0"}
+        f3n4["L27: break"]
+        f3n5["L28: print(#34;muerto#34;)"]:::inalcanzable
+        f3n6["L29: print(d)"]
+        f3n7["L30: print(#34;fin#34;)"]
+        f3n0 --> f3n2
+        f3n2 -->|"True"| f3n3
+        f3n3 -->|"True"| f3n4
+        f3n5 --> f3n6
+        f3n3 -->|"False"| f3n6
+        f3n6 --> f3n2
+        f3n2 -->|"False"| f3n7
+        f3n4 -->|"break"| f3n7
+        f3n7 --> f3n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

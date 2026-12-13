@@ -1,0 +1,6 @@
+# El generador (ANTLR 4.13.2, ver generate.bat / generate.sh) y el runtime deben
+# tener exactamente la misma version.
+antlr4-tools==0.2.2
+antlr4-python3-runtime==4.13.2
+fastapi>=0.115
+uvicorn>=0.30

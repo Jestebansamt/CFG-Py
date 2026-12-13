@@ -1,0 +1,21 @@
+{
+  "archivo": "return_temprano.py",
+  "funciones": [
+    {
+      "nombre": "<module>",
+      "linea": null,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "dividir",
+      "linea": 4,
+      "complejidad": 2,
+      "decisiones": 1,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    }
+  ]
+}

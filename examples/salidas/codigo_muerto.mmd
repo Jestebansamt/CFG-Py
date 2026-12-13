@@ -1,0 +1,81 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L4: def tras_return(x)"]
+        f0n3["L10: def tras_break(datos)"]
+        f0n4["L18: def tras_continue(datos)"]
+        f0n5["L26: def ambas_ramas(x)"]
+        f0n6["L34: print(tras_return(1))"]
+        f0n7["L35: print(tras_break([1, 2]))"]
+        f0n8["L36: print(tras_continue([1, 2]))"]
+        f0n9["L37: print(ambas_ramas(0))"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n4
+        f0n4 --> f0n5
+        f0n5 --> f0n6
+        f0n6 --> f0n7
+        f0n7 --> f0n8
+        f0n8 --> f0n9
+        f0n9 --> f0n1
+    end
+    subgraph f1["tras_return"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2["L5: return x + 1"]
+        f1n3["L6: print(#34;nunca 1#34;)"]:::inalcanzable
+        f1n4["L7: print(#34;nunca 2#34;)"]:::inalcanzable
+        f1n0 --> f1n2
+        f1n2 -->|"return"| f1n1
+        f1n3 --> f1n4
+        f1n4 --> f1n1
+    end
+    subgraph f2["tras_break"]
+        f2n0(["ENTRY"])
+        f2n1(["EXIT"])
+        f2n2{"L11: for d in datos"}
+        f2n3["L12: print(d)"]
+        f2n4["L13: break"]
+        f2n5["L14: print(#34;nunca#34;)"]:::inalcanzable
+        f2n6["L15: return len(datos)"]
+        f2n0 --> f2n2
+        f2n2 -->|"True"| f2n3
+        f2n3 --> f2n4
+        f2n5 --> f2n2
+        f2n2 -->|"False"| f2n6
+        f2n4 -->|"break"| f2n6
+        f2n6 -->|"return"| f2n1
+    end
+    subgraph f3["tras_continue"]
+        f3n0(["ENTRY"])
+        f3n1(["EXIT"])
+        f3n2{"L19: for d in datos"}
+        f3n3["L20: continue"]
+        f3n4{"L21: if d #62; 0"}:::inalcanzable
+        f3n5["L22: print(#34;nunca#34;)"]:::inalcanzable
+        f3n6["L23: return len(datos)"]
+        f3n0 --> f3n2
+        f3n2 -->|"True"| f3n3
+        f3n3 -->|"continue"| f3n2
+        f3n4 -->|"True"| f3n5
+        f3n5 --> f3n2
+        f3n4 -->|"False"| f3n2
+        f3n2 -->|"False"| f3n6
+        f3n6 -->|"return"| f3n1
+    end
+    subgraph f4["ambas_ramas"]
+        f4n0(["ENTRY"])
+        f4n1(["EXIT"])
+        f4n2{"L27: if x #62; 0"}
+        f4n3["L28: return #34;positivo#34;"]
+        f4n4["L30: return #34;no positivo#34;"]
+        f4n5["L31: print(#34;nunca#34;)"]:::inalcanzable
+        f4n0 --> f4n2
+        f4n2 -->|"True"| f4n3
+        f4n3 -->|"return"| f4n1
+        f4n2 -->|"False"| f4n4
+        f4n4 -->|"return"| f4n1
+        f4n5 --> f4n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

@@ -1,0 +1,37 @@
+{
+  "archivo": "try_finally.py",
+  "funciones": [
+    {
+      "nombre": "<module>",
+      "linea": null,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "return_en_try",
+      "linea": 4,
+      "complejidad": 3,
+      "decisiones": 2,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "saltos_en_bucle",
+      "linea": 14,
+      "complejidad": 5,
+      "decisiones": 4,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "anidados",
+      "linea": 27,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    }
+  ]
+}

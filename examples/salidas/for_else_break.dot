@@ -1,0 +1,68 @@
+digraph CFG {
+    charset="UTF-8";
+    rankdir=TB;
+    node [shape=box, fontname="Consolas"];
+    edge [fontname="Consolas"];
+    subgraph cluster_0 {
+        label="<module>";
+        f0n0 [label="ENTRY", shape=oval];
+        f0n1 [label="EXIT", shape=oval];
+        f0n2 [label="L4: def es_primo(n)", shape=box];
+        f0n3 [label="L14: def buscar_divisor(n)", shape=box];
+        f0n4 [label="L26: es_primo(7)", shape=box];
+        f0n5 [label="L27: es_primo(9)", shape=box];
+        f0n6 [label="L28: buscar_divisor(7)", shape=box];
+        f0n7 [label="L29: buscar_divisor(9)", shape=box];
+        f0n0 -> f0n2;
+        f0n2 -> f0n3;
+        f0n3 -> f0n4;
+        f0n4 -> f0n5;
+        f0n5 -> f0n6;
+        f0n6 -> f0n7;
+        f0n7 -> f0n1;
+    }
+    subgraph cluster_1 {
+        label="es_primo";
+        f1n0 [label="ENTRY", shape=oval];
+        f1n1 [label="EXIT", shape=oval];
+        f1n2 [label="L5: for d in range(2, n)", shape=diamond];
+        f1n3 [label="L6: if n % d == 0", shape=diamond];
+        f1n4 [label="L7: print(\"divisible por\", d)", shape=box];
+        f1n5 [label="L8: break", shape=box];
+        f1n6 [label="L10: print(\"es primo\")", shape=box];
+        f1n7 [label="L11: print(\"fin\")", shape=box];
+        f1n0 -> f1n2;
+        f1n2 -> f1n3 [label="True"];
+        f1n3 -> f1n4 [label="True"];
+        f1n4 -> f1n5;
+        f1n3 -> f1n2 [label="False"];
+        f1n2 -> f1n6 [label="False"];
+        f1n6 -> f1n7;
+        f1n5 -> f1n7 [label="break"];
+        f1n7 -> f1n1;
+    }
+    subgraph cluster_2 {
+        label="buscar_divisor";
+        f2n0 [label="ENTRY", shape=oval];
+        f2n1 [label="EXIT", shape=oval];
+        f2n2 [label="L15: d = 2", shape=box];
+        f2n3 [label="L16: while d < n", shape=diamond];
+        f2n4 [label="L17: if n % d == 0", shape=diamond];
+        f2n5 [label="L18: print(\"divisor\", d)", shape=box];
+        f2n6 [label="L19: break", shape=box];
+        f2n7 [label="L20: d = d + 1", shape=box];
+        f2n8 [label="L22: print(\"sin divisores\")", shape=box];
+        f2n9 [label="L23: print(\"fin\")", shape=box];
+        f2n0 -> f2n2;
+        f2n2 -> f2n3;
+        f2n3 -> f2n4 [label="True"];
+        f2n4 -> f2n5 [label="True"];
+        f2n5 -> f2n6;
+        f2n4 -> f2n7 [label="False"];
+        f2n7 -> f2n3;
+        f2n3 -> f2n8 [label="False"];
+        f2n8 -> f2n9;
+        f2n6 -> f2n9 [label="break"];
+        f2n9 -> f2n1;
+    }
+}

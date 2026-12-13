@@ -1,0 +1,60 @@
+{
+  "archivo": "limpieza.py",
+  "funciones": [
+    {
+      "nombre": "<module>",
+      "linea": null,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "con_comentarios",
+      "linea": 4,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [
+        {
+          "linea": 7,
+          "texto": "print(\"muerto\")"
+        },
+        {
+          "linea": 10,
+          "texto": "for i in range(3)"
+        },
+        {
+          "linea": 11,
+          "texto": "print(i)"
+        }
+      ],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "else_inutil",
+      "linea": 14,
+      "complejidad": 2,
+      "decisiones": 1,
+      "inalcanzables": [
+        {
+          "linea": 20,
+          "texto": "print(\"nunca: el try siempre retorna\")"
+        }
+      ],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "hasta_negativo",
+      "linea": 24,
+      "complejidad": 3,
+      "decisiones": 2,
+      "inalcanzables": [
+        {
+          "linea": 28,
+          "texto": "print(\"muerto\")"
+        }
+      ],
+      "caminos_sin_return": []
+    }
+  ]
+}

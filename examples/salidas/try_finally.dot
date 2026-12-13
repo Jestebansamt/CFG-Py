@@ -1,0 +1,98 @@
+digraph CFG {
+    charset="UTF-8";
+    rankdir=TB;
+    node [shape=box, fontname="Consolas"];
+    edge [fontname="Consolas"];
+    subgraph cluster_0 {
+        label="<module>";
+        f0n0 [label="ENTRY", shape=oval];
+        f0n1 [label="EXIT", shape=oval];
+        f0n2 [label="L4: def return_en_try(x)", shape=box];
+        f0n3 [label="L14: def saltos_en_bucle(datos)", shape=box];
+        f0n4 [label="L27: def anidados()", shape=box];
+        f0n5 [label="L37: print(return_en_try(1))", shape=box];
+        f0n6 [label="L38: print(return_en_try(-1))", shape=box];
+        f0n7 [label="L39: saltos_en_bucle([5, -2, 0, 9])", shape=box];
+        f0n8 [label="L40: print(anidados())", shape=box];
+        f0n0 -> f0n2;
+        f0n2 -> f0n3;
+        f0n3 -> f0n4;
+        f0n4 -> f0n5;
+        f0n5 -> f0n6;
+        f0n6 -> f0n7;
+        f0n7 -> f0n8;
+        f0n8 -> f0n1;
+    }
+    subgraph cluster_1 {
+        label="return_en_try";
+        f1n0 [label="ENTRY", shape=oval];
+        f1n1 [label="EXIT", shape=oval];
+        f1n2 [label="L5: try", shape=box];
+        f1n3 [label="L6: if x > 0", shape=diamond];
+        f1n4 [label="L7: return \"positivo\"", shape=box];
+        f1n5 [label="L8: print(\"sigue\")", shape=box];
+        f1n6 [label="L9: finally", shape=box];
+        f1n7 [label="L10: print(\"limpieza\")", shape=box];
+        f1n8 [label="L11: return \"fin\"", shape=box];
+        f1n0 -> f1n2;
+        f1n2 -> f1n3;
+        f1n3 -> f1n4 [label="True"];
+        f1n3 -> f1n5 [label="False"];
+        f1n5 -> f1n6;
+        f1n4 -> f1n6 [label="return"];
+        f1n6 -> f1n7;
+        f1n7 -> f1n1 [label="return"];
+        f1n7 -> f1n8 [label="normal"];
+        f1n8 -> f1n1 [label="return"];
+    }
+    subgraph cluster_2 {
+        label="saltos_en_bucle";
+        f2n0 [label="ENTRY", shape=oval];
+        f2n1 [label="EXIT", shape=oval];
+        f2n2 [label="L15: for d in datos", shape=diamond];
+        f2n3 [label="L16: try", shape=box];
+        f2n4 [label="L17: if d == 0", shape=diamond];
+        f2n5 [label="L18: break", shape=box];
+        f2n6 [label="L19: if d < 0", shape=diamond];
+        f2n7 [label="L20: continue", shape=box];
+        f2n8 [label="L21: print(d)", shape=box];
+        f2n9 [label="L22: finally", shape=box];
+        f2n10 [label="L23: print(\"revisado\", d)", shape=box];
+        f2n11 [label="L24: print(\"fin\")", shape=box];
+        f2n0 -> f2n2;
+        f2n2 -> f2n3 [label="True"];
+        f2n3 -> f2n4;
+        f2n4 -> f2n5 [label="True"];
+        f2n4 -> f2n6 [label="False"];
+        f2n6 -> f2n7 [label="True"];
+        f2n6 -> f2n8 [label="False"];
+        f2n8 -> f2n9;
+        f2n5 -> f2n9 [label="break"];
+        f2n7 -> f2n9 [label="continue"];
+        f2n9 -> f2n10;
+        f2n10 -> f2n2 [label="continue / normal"];
+        f2n2 -> f2n11 [label="False"];
+        f2n10 -> f2n11 [label="break"];
+        f2n11 -> f2n1;
+    }
+    subgraph cluster_3 {
+        label="anidados";
+        f3n0 [label="ENTRY", shape=oval];
+        f3n1 [label="EXIT", shape=oval];
+        f3n2 [label="L28: try", shape=box];
+        f3n3 [label="L29: try", shape=box];
+        f3n4 [label="L30: return \"valor\"", shape=box];
+        f3n5 [label="L31: finally", shape=box];
+        f3n6 [label="L32: print(\"interno\")", shape=box];
+        f3n7 [label="L33: finally", shape=box];
+        f3n8 [label="L34: print(\"externo\")", shape=box];
+        f3n0 -> f3n2;
+        f3n2 -> f3n3;
+        f3n3 -> f3n4;
+        f3n4 -> f3n5 [label="return"];
+        f3n5 -> f3n6;
+        f3n6 -> f3n7 [label="return"];
+        f3n7 -> f3n8;
+        f3n8 -> f3n1 [label="return"];
+    }
+}

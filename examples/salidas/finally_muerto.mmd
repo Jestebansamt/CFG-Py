@@ -1,0 +1,26 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L4: def f()"]
+        f0n3["L12: print(f())"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n1
+    end
+    subgraph f1["f"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2["L5: try"]
+        f1n3["L6: return 1"]
+        f1n4["L7: finally"]
+        f1n5["L8: print(#34;limpieza#34;)"]
+        f1n6["L9: print(#34;muerto#34;)"]:::inalcanzable
+        f1n0 --> f1n2
+        f1n2 --> f1n3
+        f1n3 -->|"return"| f1n4
+        f1n4 --> f1n5
+        f1n5 -->|"return"| f1n1
+        f1n6 --> f1n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

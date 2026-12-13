@@ -1,0 +1,29 @@
+{
+  "archivo": "saltos_anidados.py",
+  "funciones": [
+    {
+      "nombre": "<module>",
+      "linea": null,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "buscar",
+      "linea": 4,
+      "complejidad": 5,
+      "decisiones": 4,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "externo_e_interno",
+      "linea": 16,
+      "complejidad": 6,
+      "decisiones": 5,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    }
+  ]
+}

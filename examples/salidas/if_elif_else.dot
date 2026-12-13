@@ -1,0 +1,97 @@
+digraph CFG {
+    charset="UTF-8";
+    rankdir=TB;
+    node [shape=box, fontname="Consolas"];
+    edge [fontname="Consolas"];
+    subgraph cluster_0 {
+        label="<module>";
+        f0n0 [label="ENTRY", shape=oval];
+        f0n1 [label="EXIT", shape=oval];
+        f0n2 [label="L4: def solo_if(x)", shape=box];
+        f0n3 [label="L10: def if_else(x)", shape=box];
+        f0n4 [label="L18: def cadena(nota)", shape=box];
+        f0n5 [label="L30: def sin_else(x)", shape=box];
+        f0n6 [label="L37: solo_if(3)", shape=box];
+        f0n7 [label="L38: if_else(3)", shape=box];
+        f0n8 [label="L39: cadena(2.5)", shape=box];
+        f0n9 [label="L40: sin_else(5)", shape=box];
+        f0n0 -> f0n2;
+        f0n2 -> f0n3;
+        f0n3 -> f0n4;
+        f0n4 -> f0n5;
+        f0n5 -> f0n6;
+        f0n6 -> f0n7;
+        f0n7 -> f0n8;
+        f0n8 -> f0n9;
+        f0n9 -> f0n1;
+    }
+    subgraph cluster_1 {
+        label="solo_if";
+        f1n0 [label="ENTRY", shape=oval];
+        f1n1 [label="EXIT", shape=oval];
+        f1n2 [label="L5: if x > 0", shape=diamond];
+        f1n3 [label="L6: print(\"positivo\")", shape=box];
+        f1n4 [label="L7: print(\"fin\")", shape=box];
+        f1n0 -> f1n2;
+        f1n2 -> f1n3 [label="True"];
+        f1n3 -> f1n4;
+        f1n2 -> f1n4 [label="False"];
+        f1n4 -> f1n1;
+    }
+    subgraph cluster_2 {
+        label="if_else";
+        f2n0 [label="ENTRY", shape=oval];
+        f2n1 [label="EXIT", shape=oval];
+        f2n2 [label="L11: if x % 2 == 0", shape=diamond];
+        f2n3 [label="L12: print(\"par\")", shape=box];
+        f2n4 [label="L14: print(\"impar\")", shape=box];
+        f2n5 [label="L15: print(\"fin\")", shape=box];
+        f2n0 -> f2n2;
+        f2n2 -> f2n3 [label="True"];
+        f2n2 -> f2n4 [label="False"];
+        f2n3 -> f2n5;
+        f2n4 -> f2n5;
+        f2n5 -> f2n1;
+    }
+    subgraph cluster_3 {
+        label="cadena";
+        f3n0 [label="ENTRY", shape=oval];
+        f3n1 [label="EXIT", shape=oval];
+        f3n2 [label="L19: if nota >= 4.5", shape=diamond];
+        f3n3 [label="L20: print(\"excelente\")", shape=box];
+        f3n4 [label="L21: elif nota >= 3", shape=diamond];
+        f3n5 [label="L22: print(\"aprueba\")", shape=box];
+        f3n6 [label="L23: elif nota >= 2", shape=diamond];
+        f3n7 [label="L24: print(\"habilita\")", shape=box];
+        f3n8 [label="L26: print(\"reprueba\")", shape=box];
+        f3n9 [label="L27: print(\"fin\")", shape=box];
+        f3n0 -> f3n2;
+        f3n2 -> f3n3 [label="True"];
+        f3n2 -> f3n4 [label="False"];
+        f3n4 -> f3n5 [label="True"];
+        f3n4 -> f3n6 [label="False"];
+        f3n6 -> f3n7 [label="True"];
+        f3n6 -> f3n8 [label="False"];
+        f3n3 -> f3n9;
+        f3n5 -> f3n9;
+        f3n7 -> f3n9;
+        f3n8 -> f3n9;
+        f3n9 -> f3n1;
+    }
+    subgraph cluster_4 {
+        label="sin_else";
+        f4n0 [label="ENTRY", shape=oval];
+        f4n1 [label="EXIT", shape=oval];
+        f4n2 [label="L31: if x == 1", shape=diamond];
+        f4n3 [label="L32: print(\"uno\")", shape=box];
+        f4n4 [label="L33: elif x == 2", shape=diamond];
+        f4n5 [label="L34: print(\"dos\")", shape=box];
+        f4n0 -> f4n2;
+        f4n2 -> f4n3 [label="True"];
+        f4n2 -> f4n4 [label="False"];
+        f4n4 -> f4n5 [label="True"];
+        f4n3 -> f4n1;
+        f4n5 -> f4n1;
+        f4n4 -> f4n1 [label="False"];
+    }
+}

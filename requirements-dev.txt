@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest
+pytest-cov
+radon==6.0.1
+httpx2
+playwright

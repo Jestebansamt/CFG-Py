@@ -1,0 +1,40 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L4: def rango_valido(x, minimo, maximo)"]
+        f0n3["L10: def resumen(datos)"]
+        f0n4["L17: print(rango_valido(5, 1, 10), rango_valido(None, 1, 10))"]
+        f0n5["L18: print(resumen([1, -2, 3]))"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n4
+        f0n4 --> f0n5
+        f0n5 --> f0n1
+    end
+    subgraph f1["rango_valido"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2{"L5: if x is not None and x #62;= minimo and x #60;= maximo"}
+        f1n3["L6: return #34;dentro#34;"]
+        f1n4["L7: return #34;fuera#34;"]
+        f1n0 --> f1n2
+        f1n2 -->|"True"| f1n3
+        f1n3 -->|"return"| f1n1
+        f1n2 -->|"False"| f1n4
+        f1n4 -->|"return"| f1n1
+    end
+    subgraph f2["resumen"]
+        f2n0(["ENTRY"])
+        f2n1(["EXIT"])
+        f2n2["L11: assert len(datos) #62; 0"]
+        f2n3["L12: positivos = [d for d in datos if d #62; 0]"]
+        f2n4["L13: etiqueta = #34;varios#34; if len(positivos) #62; 1 else #34;pocos#34;"]
+        f2n5["L14: return etiqueta"]
+        f2n0 --> f2n2
+        f2n2 --> f2n3
+        f2n3 --> f2n4
+        f2n4 --> f2n5
+        f2n5 -->|"return"| f2n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

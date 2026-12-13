@@ -1,0 +1,45 @@
+{
+  "archivo": "excepciones.py",
+  "funciones": [
+    {
+      "nombre": "<module>",
+      "linea": null,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "completo",
+      "linea": 5,
+      "complejidad": 5,
+      "decisiones": 4,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "raise_capturado",
+      "linea": 20,
+      "complejidad": 3,
+      "decisiones": 2,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "raise_sin_capturar",
+      "linea": 29,
+      "complejidad": 2,
+      "decisiones": 1,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "leer",
+      "linea": 35,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    }
+  ]
+}

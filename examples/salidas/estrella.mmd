@@ -1,0 +1,132 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L4: def procesar_lotes(lotes, limite)"]
+        f0n3["L18: def dividir_seguro(a, b)"]
+        f0n4["L32: def buscar(datos, objetivo)"]
+        f0n5["L42: def clasificar(nota)"]
+        f0n6["L50: print(procesar_lotes([[10, -5, 20], [50, 30], [5]], 60))"]
+        f0n7["L51: print(dividir_seguro(10, 4))"]
+        f0n8["L52: print(dividir_seguro(1000, 2))"]
+        f0n9["L53: print(dividir_seguro(1, 0))"]
+        f0n10["L54: print(buscar([3, 7, 9], 7))"]
+        f0n11["L55: print(buscar([3, 7, 9], 8))"]
+        f0n12["L56: print(clasificar(4.5))"]
+        f0n13["L57: print(clasificar(1))"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n4
+        f0n4 --> f0n5
+        f0n5 --> f0n6
+        f0n6 --> f0n7
+        f0n7 --> f0n8
+        f0n8 --> f0n9
+        f0n9 --> f0n10
+        f0n10 --> f0n11
+        f0n11 --> f0n12
+        f0n12 --> f0n13
+        f0n13 --> f0n1
+    end
+    subgraph f1["procesar_lotes"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2["L5: total = 0"]
+        f1n3{"L6: for lote in lotes"}
+        f1n4{"L7: for valor in lote"}
+        f1n5{"L8: if valor #60; 0"}
+        f1n6["L9: continue"]
+        f1n7{"L10: if total + valor #62; limite"}
+        f1n8["L11: print(#34;limite alcanzado#34;)"]
+        f1n9["L12: break"]
+        f1n10["L13: total = total + valor"]
+        f1n11["L14: print(#34;subtotal#34;, total)"]
+        f1n12["L15: return total"]
+        f1n0 --> f1n2
+        f1n2 --> f1n3
+        f1n3 -->|"True"| f1n4
+        f1n4 -->|"True"| f1n5
+        f1n5 -->|"True"| f1n6
+        f1n6 -->|"continue"| f1n4
+        f1n5 -->|"False"| f1n7
+        f1n7 -->|"True"| f1n8
+        f1n8 --> f1n9
+        f1n7 -->|"False"| f1n10
+        f1n10 --> f1n4
+        f1n4 -->|"False"| f1n11
+        f1n9 -->|"break"| f1n11
+        f1n11 --> f1n3
+        f1n3 -->|"False"| f1n12
+        f1n12 -->|"return"| f1n1
+    end
+    subgraph f2["dividir_seguro"]
+        f2n0(["ENTRY"])
+        f2n1(["EXIT"])
+        f2n2["L19: try"]
+        f2n3["L20: resultado = a / b"]
+        f2n4{"L21: if resultado #62; 100"}
+        f2n5["L22: return 100"]
+        f2n6["L23: print(#34;division correcta#34;)"]
+        f2n7["L24: except ZeroDivisionError"]
+        f2n8["L25: print(#34;division por cero#34;)"]
+        f2n9["L26: resultado = 0"]
+        f2n10["L27: finally"]
+        f2n11["L28: print(#34;operacion registrada#34;)"]
+        f2n12["L29: return resultado"]
+        f2n0 --> f2n2
+        f2n2 --> f2n3
+        f2n3 --> f2n4
+        f2n4 -->|"True"| f2n5
+        f2n4 -->|"False"| f2n6
+        f2n3 -->|"except ZeroDivisionError"| f2n7
+        f2n5 -->|"except ZeroDivisionError"| f2n7
+        f2n6 -->|"except ZeroDivisionError"| f2n7
+        f2n7 --> f2n8
+        f2n8 --> f2n9
+        f2n6 --> f2n10
+        f2n9 --> f2n10
+        f2n5 -->|"return"| f2n10
+        f2n10 --> f2n11
+        f2n11 -->|"return"| f2n1
+        f2n11 -->|"normal"| f2n12
+        f2n12 -->|"return"| f2n1
+    end
+    subgraph f3["buscar"]
+        f3n0(["ENTRY"])
+        f3n1(["EXIT"])
+        f3n2{"L33: for indice, dato in enumerate(datos)"}
+        f3n3{"L34: if dato == objetivo"}
+        f3n4["L35: return indice"]
+        f3n5["L36: print(#34;esto nunca se imprime#34;)"]:::inalcanzable
+        f3n6["L37: print(#34;no encontrado#34;)"]
+        f3n7["L38: return -1"]
+        f3n8["L39: datos.clear()"]:::inalcanzable
+        f3n0 --> f3n2
+        f3n2 -->|"True"| f3n3
+        f3n3 -->|"True"| f3n4
+        f3n4 -->|"return"| f3n1
+        f3n5 --> f3n2
+        f3n3 -->|"False"| f3n2
+        f3n2 -->|"False"| f3n6
+        f3n6 --> f3n7
+        f3n7 -->|"return"| f3n1
+        f3n8 --> f3n1
+    end
+    subgraph f4["clasificar"]
+        f4n0(["ENTRY"])
+        f4n1(["EXIT"])
+        f4n2{"L43: if nota #62;= 4"}
+        f4n3["L44: return #34;alto#34;"]
+        f4n4{"L45: elif nota #62;= 3"}
+        f4n5["L46: return #34;medio#34;"]
+        f4n6["L47: print(#34;nota baja, sin clasificar#34;)"]
+        f4n0 --> f4n2
+        f4n2 -->|"True"| f4n3
+        f4n3 -->|"return"| f4n1
+        f4n2 -->|"False"| f4n4
+        f4n4 -->|"True"| f4n5
+        f4n5 -->|"return"| f4n1
+        f4n4 -->|"False"| f4n6
+        f4n6 --> f4n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

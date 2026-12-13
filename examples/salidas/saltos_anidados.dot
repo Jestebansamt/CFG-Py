@@ -1,0 +1,79 @@
+digraph CFG {
+    charset="UTF-8";
+    rankdir=TB;
+    node [shape=box, fontname="Consolas"];
+    edge [fontname="Consolas"];
+    subgraph cluster_0 {
+        label="<module>";
+        f0n0 [label="ENTRY", shape=oval];
+        f0n1 [label="EXIT", shape=oval];
+        f0n2 [label="L4: def buscar(filas)", shape=box];
+        f0n3 [label="L16: def externo_e_interno(n)", shape=box];
+        f0n4 [label="L29: buscar([[1, -1, 2], [3, 0, 4]])", shape=box];
+        f0n5 [label="L30: externo_e_interno(5)", shape=box];
+        f0n0 -> f0n2;
+        f0n2 -> f0n3;
+        f0n3 -> f0n4;
+        f0n4 -> f0n5;
+        f0n5 -> f0n1;
+    }
+    subgraph cluster_1 {
+        label="buscar";
+        f1n0 [label="ENTRY", shape=oval];
+        f1n1 [label="EXIT", shape=oval];
+        f1n2 [label="L5: for fila in filas", shape=diamond];
+        f1n3 [label="L6: for dato in fila", shape=diamond];
+        f1n4 [label="L7: if dato < 0", shape=diamond];
+        f1n5 [label="L8: continue", shape=box];
+        f1n6 [label="L9: if dato == 0", shape=diamond];
+        f1n7 [label="L10: break", shape=box];
+        f1n8 [label="L11: print(dato)", shape=box];
+        f1n9 [label="L12: print(\"fin de fila\")", shape=box];
+        f1n10 [label="L13: print(\"fin\")", shape=box];
+        f1n0 -> f1n2;
+        f1n2 -> f1n3 [label="True"];
+        f1n3 -> f1n4 [label="True"];
+        f1n4 -> f1n5 [label="True"];
+        f1n5 -> f1n3 [label="continue"];
+        f1n4 -> f1n6 [label="False"];
+        f1n6 -> f1n7 [label="True"];
+        f1n6 -> f1n8 [label="False"];
+        f1n8 -> f1n3;
+        f1n3 -> f1n9 [label="False"];
+        f1n7 -> f1n9 [label="break"];
+        f1n9 -> f1n2;
+        f1n2 -> f1n10 [label="False"];
+        f1n10 -> f1n1;
+    }
+    subgraph cluster_2 {
+        label="externo_e_interno";
+        f2n0 [label="ENTRY", shape=oval];
+        f2n1 [label="EXIT", shape=oval];
+        f2n2 [label="L17: while n > 0", shape=diamond];
+        f2n3 [label="L18: n = n - 1", shape=box];
+        f2n4 [label="L19: if n == 3", shape=diamond];
+        f2n5 [label="L20: continue", shape=box];
+        f2n6 [label="L21: for i in range(n)", shape=diamond];
+        f2n7 [label="L22: if i == 1", shape=diamond];
+        f2n8 [label="L23: break", shape=box];
+        f2n9 [label="L24: if n == 1", shape=diamond];
+        f2n10 [label="L25: break", shape=box];
+        f2n11 [label="L26: print(\"listo\", n)", shape=box];
+        f2n0 -> f2n2;
+        f2n2 -> f2n3 [label="True"];
+        f2n3 -> f2n4;
+        f2n4 -> f2n5 [label="True"];
+        f2n5 -> f2n2 [label="continue"];
+        f2n4 -> f2n6 [label="False"];
+        f2n6 -> f2n7 [label="True"];
+        f2n7 -> f2n8 [label="True"];
+        f2n7 -> f2n6 [label="False"];
+        f2n6 -> f2n9 [label="False"];
+        f2n8 -> f2n9 [label="break"];
+        f2n9 -> f2n10 [label="True"];
+        f2n9 -> f2n2 [label="False"];
+        f2n2 -> f2n11 [label="False"];
+        f2n10 -> f2n11 [label="break"];
+        f2n11 -> f2n1;
+    }
+}

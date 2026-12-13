@@ -1,0 +1,68 @@
+digraph CFG {
+    charset="UTF-8";
+    rankdir=TB;
+    node [shape=box, fontname="Consolas"];
+    edge [fontname="Consolas"];
+    subgraph cluster_0 {
+        label="<module>";
+        f0n0 [label="ENTRY", shape=oval];
+        f0n1 [label="EXIT", shape=oval];
+        f0n2 [label="L2: import math", shape=box];
+        f0n3 [label="L5: def area(radio)", shape=box];
+        f0n4 [label="L11: class Cuenta", shape=box];
+        f0n5 [label="L19: def externa()", shape=box];
+        f0n6 [label="L27: area(2)", shape=box];
+        f0n7 [label="L28: Cuenta().depositar(50)", shape=box];
+        f0n8 [label="L29: externa()", shape=box];
+        f0n0 -> f0n2;
+        f0n2 -> f0n3;
+        f0n3 -> f0n4;
+        f0n4 -> f0n5;
+        f0n5 -> f0n6;
+        f0n6 -> f0n7;
+        f0n7 -> f0n8;
+        f0n8 -> f0n1;
+    }
+    subgraph cluster_1 {
+        label="area";
+        f1n0 [label="ENTRY", shape=oval];
+        f1n1 [label="EXIT", shape=oval];
+        f1n2 [label="L6: cuadrado = radio ** 2", shape=box];
+        f1n3 [label="L7: resultado = math.pi * cuadrado", shape=box];
+        f1n4 [label="L8: print(round(resultado, 2))", shape=box];
+        f1n0 -> f1n2;
+        f1n2 -> f1n3;
+        f1n3 -> f1n4;
+        f1n4 -> f1n1;
+    }
+    subgraph cluster_2 {
+        label="Cuenta.depositar";
+        f2n0 [label="ENTRY", shape=oval];
+        f2n1 [label="EXIT", shape=oval];
+        f2n2 [label="L15: self.saldo = self.saldo + valor", shape=box];
+        f2n3 [label="L16: print(\"saldo\", self.saldo)", shape=box];
+        f2n0 -> f2n2;
+        f2n2 -> f2n3;
+        f2n3 -> f2n1;
+    }
+    subgraph cluster_3 {
+        label="externa";
+        f3n0 [label="ENTRY", shape=oval];
+        f3n1 [label="EXIT", shape=oval];
+        f3n2 [label="L20: def interna()", shape=box];
+        f3n3 [label="L23: print(\"externa\")", shape=box];
+        f3n4 [label="L24: interna()", shape=box];
+        f3n0 -> f3n2;
+        f3n2 -> f3n3;
+        f3n3 -> f3n4;
+        f3n4 -> f3n1;
+    }
+    subgraph cluster_4 {
+        label="externa.interna";
+        f4n0 [label="ENTRY", shape=oval];
+        f4n1 [label="EXIT", shape=oval];
+        f4n2 [label="L21: print(\"interna\")", shape=box];
+        f4n0 -> f4n2;
+        f4n2 -> f4n1;
+    }
+}

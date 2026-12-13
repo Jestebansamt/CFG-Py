@@ -1,0 +1,79 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L4: def cuenta_regresiva(n)"]
+        f0n3["L11: def recorrer(letras)"]
+        f0n4["L18: def con_else(n)"]
+        f0n5["L26: def tabla(n)"]
+        f0n6["L32: cuenta_regresiva(2)"]
+        f0n7["L33: recorrer(#34;abc#34;)"]
+        f0n8["L34: con_else(2)"]
+        f0n9["L35: tabla(2)"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n4
+        f0n4 --> f0n5
+        f0n5 --> f0n6
+        f0n6 --> f0n7
+        f0n7 --> f0n8
+        f0n8 --> f0n9
+        f0n9 --> f0n1
+    end
+    subgraph f1["cuenta_regresiva"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2{"L5: while n #62; 0"}
+        f1n3["L6: print(n)"]
+        f1n4["L7: n = n - 1"]
+        f1n5["L8: print(#34;despegue#34;)"]
+        f1n0 --> f1n2
+        f1n2 -->|"True"| f1n3
+        f1n3 --> f1n4
+        f1n4 --> f1n2
+        f1n2 -->|"False"| f1n5
+        f1n5 --> f1n1
+    end
+    subgraph f2["recorrer"]
+        f2n0(["ENTRY"])
+        f2n1(["EXIT"])
+        f2n2{"L12: for letra in letras"}
+        f2n3{"L13: if letra == #34;b#34;"}
+        f2n4["L14: print(#34;encontre la b#34;)"]
+        f2n5["L15: print(#34;fin#34;)"]
+        f2n0 --> f2n2
+        f2n2 -->|"True"| f2n3
+        f2n3 -->|"True"| f2n4
+        f2n4 --> f2n2
+        f2n3 -->|"False"| f2n2
+        f2n2 -->|"False"| f2n5
+        f2n5 --> f2n1
+    end
+    subgraph f3["con_else"]
+        f3n0(["ENTRY"])
+        f3n1(["EXIT"])
+        f3n2{"L19: while n #62; 0"}
+        f3n3["L20: n = n - 1"]
+        f3n4["L22: print(#34;termino normal#34;)"]
+        f3n5["L23: print(#34;fin#34;)"]
+        f3n0 --> f3n2
+        f3n2 -->|"True"| f3n3
+        f3n3 --> f3n2
+        f3n2 -->|"False"| f3n4
+        f3n4 --> f3n5
+        f3n5 --> f3n1
+    end
+    subgraph f4["tabla"]
+        f4n0(["ENTRY"])
+        f4n1(["EXIT"])
+        f4n2{"L27: for i in range(n)"}
+        f4n3{"L28: for j in range(n)"}
+        f4n4["L29: print(i #42; j)"]
+        f4n0 --> f4n2
+        f4n2 -->|"True"| f4n3
+        f4n3 -->|"True"| f4n4
+        f4n4 --> f4n3
+        f4n3 -->|"False"| f4n2
+        f4n2 -->|"False"| f4n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

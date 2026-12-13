@@ -1,0 +1,113 @@
+digraph CFG {
+    charset="UTF-8";
+    rankdir=TB;
+    node [shape=box, fontname="Consolas"];
+    edge [fontname="Consolas"];
+    subgraph cluster_0 {
+        label="<module>";
+        f0n0 [label="ENTRY", shape=oval];
+        f0n1 [label="EXIT", shape=oval];
+        f0n2 [label="L2: import io", shape=box];
+        f0n3 [label="L5: def completo(a, b)", shape=box];
+        f0n4 [label="L20: def raise_capturado(x)", shape=box];
+        f0n5 [label="L29: def raise_sin_capturar(x)", shape=box];
+        f0n6 [label="L35: def leer(texto)", shape=box];
+        f0n7 [label="L41: completo(6, 3)", shape=box];
+        f0n8 [label="L42: completo(1, 0)", shape=box];
+        f0n9 [label="L43: completo(\"a\", 1)", shape=box];
+        f0n10 [label="L44: raise_capturado(-1)", shape=box];
+        f0n11 [label="L45: raise_capturado(1)", shape=box];
+        f0n12 [label="L46: print(raise_sin_capturar(4))", shape=box];
+        f0n13 [label="L47: leer(\"hola\")", shape=box];
+        f0n0 -> f0n2;
+        f0n2 -> f0n3;
+        f0n3 -> f0n4;
+        f0n4 -> f0n5;
+        f0n5 -> f0n6;
+        f0n6 -> f0n7;
+        f0n7 -> f0n8;
+        f0n8 -> f0n9;
+        f0n9 -> f0n10;
+        f0n10 -> f0n11;
+        f0n11 -> f0n12;
+        f0n12 -> f0n13;
+        f0n13 -> f0n1;
+    }
+    subgraph cluster_1 {
+        label="completo";
+        f1n0 [label="ENTRY", shape=oval];
+        f1n1 [label="EXIT", shape=oval];
+        f1n2 [label="L6: try", shape=box];
+        f1n3 [label="L7: r = a / b", shape=box];
+        f1n4 [label="L8: print(\"dividio\")", shape=box];
+        f1n5 [label="L9: except ZeroDivisionError", shape=box];
+        f1n6 [label="L10: print(\"division por cero\")", shape=box];
+        f1n7 [label="L11: except TypeError as e", shape=box];
+        f1n8 [label="L12: print(\"tipos\", type(e).__name__)", shape=box];
+        f1n9 [label="L14: print(\"sin errores\", r)", shape=box];
+        f1n10 [label="L15: finally", shape=box];
+        f1n11 [label="L16: print(\"limpieza\")", shape=box];
+        f1n12 [label="L17: print(\"fin\")", shape=box];
+        f1n0 -> f1n2;
+        f1n2 -> f1n3;
+        f1n3 -> f1n4;
+        f1n3 -> f1n5 [label="except ZeroDivisionError"];
+        f1n4 -> f1n5 [label="except ZeroDivisionError"];
+        f1n5 -> f1n6;
+        f1n3 -> f1n7 [label="except TypeError"];
+        f1n4 -> f1n7 [label="except TypeError"];
+        f1n7 -> f1n8;
+        f1n4 -> f1n9;
+        f1n9 -> f1n10;
+        f1n6 -> f1n10;
+        f1n8 -> f1n10;
+        f1n10 -> f1n11;
+        f1n11 -> f1n12;
+        f1n12 -> f1n1;
+    }
+    subgraph cluster_2 {
+        label="raise_capturado";
+        f2n0 [label="ENTRY", shape=oval];
+        f2n1 [label="EXIT", shape=oval];
+        f2n2 [label="L21: try", shape=box];
+        f2n3 [label="L22: if x < 0", shape=diamond];
+        f2n4 [label="L23: raise ValueError(\"negativo\")", shape=box];
+        f2n5 [label="L24: print(\"valido\")", shape=box];
+        f2n6 [label="L25: except ValueError", shape=box];
+        f2n7 [label="L26: print(\"capturado\")", shape=box];
+        f2n0 -> f2n2;
+        f2n2 -> f2n3;
+        f2n3 -> f2n4 [label="True"];
+        f2n3 -> f2n5 [label="False"];
+        f2n4 -> f2n6 [label="except ValueError"];
+        f2n5 -> f2n6 [label="except ValueError"];
+        f2n6 -> f2n7;
+        f2n5 -> f2n1;
+        f2n7 -> f2n1;
+    }
+    subgraph cluster_3 {
+        label="raise_sin_capturar";
+        f3n0 [label="ENTRY", shape=oval];
+        f3n1 [label="EXIT", shape=oval];
+        f3n2 [label="L30: if x < 0", shape=diamond];
+        f3n3 [label="L31: raise ValueError(\"negativo\")", shape=box];
+        f3n4 [label="L32: return x", shape=box];
+        f3n0 -> f3n2;
+        f3n2 -> f3n3 [label="True"];
+        f3n3 -> f3n1 [label="raise"];
+        f3n2 -> f3n4 [label="False"];
+        f3n4 -> f3n1 [label="return"];
+    }
+    subgraph cluster_4 {
+        label="leer";
+        f4n0 [label="ENTRY", shape=oval];
+        f4n1 [label="EXIT", shape=oval];
+        f4n2 [label="L36: with io.StringIO(texto) as archivo", shape=box];
+        f4n3 [label="L37: contenido = archivo.read()", shape=box];
+        f4n4 [label="L38: print(contenido)", shape=box];
+        f4n0 -> f4n2;
+        f4n2 -> f4n3;
+        f4n3 -> f4n4;
+        f4n4 -> f4n1;
+    }
+}

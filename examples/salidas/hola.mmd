@@ -1,0 +1,51 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L4: def clasificar(numeros)"]
+        f0n3["L25: print(clasificar([4, 0, 250, -1, 8]))"]
+        f0n4["L26: print(clasificar([]))"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n4
+        f0n4 --> f0n1
+    end
+    subgraph f1["clasificar"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2["L5: total = 0"]
+        f1n3{"L6: for n in numeros"}
+        f1n4{"L7: if n #60; 0"}
+        f1n5["L8: break"]
+        f1n6{"L9: elif n == 0"}
+        f1n7["L10: total = total + 1"]
+        f1n8["L12: total = total + n"]
+        f1n9{"L14: while total #62; 100"}
+        f1n10["L15: total = total - 10"]
+        f1n11["L17: try"]
+        f1n12["L18: promedio = total / len(numeros)"]
+        f1n13["L19: except ZeroDivisionError"]
+        f1n14["L20: promedio = 0"]
+        f1n15["L22: return promedio"]
+        f1n0 --> f1n2
+        f1n2 --> f1n3
+        f1n3 -->|"True"| f1n4
+        f1n4 -->|"True"| f1n5
+        f1n4 -->|"False"| f1n6
+        f1n6 -->|"True"| f1n7
+        f1n6 -->|"False"| f1n8
+        f1n7 --> f1n3
+        f1n8 --> f1n3
+        f1n3 -->|"False"| f1n9
+        f1n5 -->|"break"| f1n9
+        f1n9 -->|"True"| f1n10
+        f1n10 --> f1n9
+        f1n9 -->|"False"| f1n11
+        f1n11 --> f1n12
+        f1n12 -->|"except ZeroDivisionError"| f1n13
+        f1n13 --> f1n14
+        f1n12 --> f1n15
+        f1n14 --> f1n15
+        f1n15 -->|"return"| f1n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

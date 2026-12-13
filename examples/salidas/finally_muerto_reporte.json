@@ -1,0 +1,26 @@
+{
+  "archivo": "finally_muerto.py",
+  "funciones": [
+    {
+      "nombre": "<module>",
+      "linea": null,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "f",
+      "linea": 4,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [
+        {
+          "linea": 9,
+          "texto": "print(\"muerto\")"
+        }
+      ],
+      "caminos_sin_return": []
+    }
+  ]
+}

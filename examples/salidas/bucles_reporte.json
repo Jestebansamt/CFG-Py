@@ -1,0 +1,45 @@
+{
+  "archivo": "bucles.py",
+  "funciones": [
+    {
+      "nombre": "<module>",
+      "linea": null,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "cuenta_regresiva",
+      "linea": 4,
+      "complejidad": 2,
+      "decisiones": 1,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "recorrer",
+      "linea": 11,
+      "complejidad": 3,
+      "decisiones": 2,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "con_else",
+      "linea": 18,
+      "complejidad": 2,
+      "decisiones": 1,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "tabla",
+      "linea": 26,
+      "complejidad": 3,
+      "decisiones": 2,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    }
+  ]
+}

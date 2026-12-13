@@ -1,0 +1,47 @@
+digraph CFG {
+    charset="UTF-8";
+    rankdir=TB;
+    node [shape=box, fontname="Consolas"];
+    edge [fontname="Consolas"];
+    subgraph cluster_0 {
+        label="<module>";
+        f0n0 [label="ENTRY", shape=oval];
+        f0n1 [label="EXIT", shape=oval];
+        f0n2 [label="L4: def rango_valido(x, minimo, maximo)", shape=box];
+        f0n3 [label="L10: def resumen(datos)", shape=box];
+        f0n4 [label="L17: print(rango_valido(5, 1, 10), rango_valido(None, 1, 10))", shape=box];
+        f0n5 [label="L18: print(resumen([1, -2, 3]))", shape=box];
+        f0n0 -> f0n2;
+        f0n2 -> f0n3;
+        f0n3 -> f0n4;
+        f0n4 -> f0n5;
+        f0n5 -> f0n1;
+    }
+    subgraph cluster_1 {
+        label="rango_valido";
+        f1n0 [label="ENTRY", shape=oval];
+        f1n1 [label="EXIT", shape=oval];
+        f1n2 [label="L5: if x is not None and x >= minimo and x <= maximo", shape=diamond];
+        f1n3 [label="L6: return \"dentro\"", shape=box];
+        f1n4 [label="L7: return \"fuera\"", shape=box];
+        f1n0 -> f1n2;
+        f1n2 -> f1n3 [label="True"];
+        f1n3 -> f1n1 [label="return"];
+        f1n2 -> f1n4 [label="False"];
+        f1n4 -> f1n1 [label="return"];
+    }
+    subgraph cluster_2 {
+        label="resumen";
+        f2n0 [label="ENTRY", shape=oval];
+        f2n1 [label="EXIT", shape=oval];
+        f2n2 [label="L11: assert len(datos) > 0", shape=box];
+        f2n3 [label="L12: positivos = [d for d in datos if d > 0]", shape=box];
+        f2n4 [label="L13: etiqueta = \"varios\" if len(positivos) > 1 else \"pocos\"", shape=box];
+        f2n5 [label="L14: return etiqueta", shape=box];
+        f2n0 -> f2n2;
+        f2n2 -> f2n3;
+        f2n3 -> f2n4;
+        f2n4 -> f2n5;
+        f2n5 -> f2n1 [label="return"];
+    }
+}

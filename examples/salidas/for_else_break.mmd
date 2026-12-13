@@ -1,0 +1,61 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L4: def es_primo(n)"]
+        f0n3["L14: def buscar_divisor(n)"]
+        f0n4["L26: es_primo(7)"]
+        f0n5["L27: es_primo(9)"]
+        f0n6["L28: buscar_divisor(7)"]
+        f0n7["L29: buscar_divisor(9)"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n4
+        f0n4 --> f0n5
+        f0n5 --> f0n6
+        f0n6 --> f0n7
+        f0n7 --> f0n1
+    end
+    subgraph f1["es_primo"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2{"L5: for d in range(2, n)"}
+        f1n3{"L6: if n % d == 0"}
+        f1n4["L7: print(#34;divisible por#34;, d)"]
+        f1n5["L8: break"]
+        f1n6["L10: print(#34;es primo#34;)"]
+        f1n7["L11: print(#34;fin#34;)"]
+        f1n0 --> f1n2
+        f1n2 -->|"True"| f1n3
+        f1n3 -->|"True"| f1n4
+        f1n4 --> f1n5
+        f1n3 -->|"False"| f1n2
+        f1n2 -->|"False"| f1n6
+        f1n6 --> f1n7
+        f1n5 -->|"break"| f1n7
+        f1n7 --> f1n1
+    end
+    subgraph f2["buscar_divisor"]
+        f2n0(["ENTRY"])
+        f2n1(["EXIT"])
+        f2n2["L15: d = 2"]
+        f2n3{"L16: while d #60; n"}
+        f2n4{"L17: if n % d == 0"}
+        f2n5["L18: print(#34;divisor#34;, d)"]
+        f2n6["L19: break"]
+        f2n7["L20: d = d + 1"]
+        f2n8["L22: print(#34;sin divisores#34;)"]
+        f2n9["L23: print(#34;fin#34;)"]
+        f2n0 --> f2n2
+        f2n2 --> f2n3
+        f2n3 -->|"True"| f2n4
+        f2n4 -->|"True"| f2n5
+        f2n5 --> f2n6
+        f2n4 -->|"False"| f2n7
+        f2n7 --> f2n3
+        f2n3 -->|"False"| f2n8
+        f2n8 --> f2n9
+        f2n6 -->|"break"| f2n9
+        f2n9 --> f2n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

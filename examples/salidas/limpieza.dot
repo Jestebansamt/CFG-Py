@@ -1,0 +1,78 @@
+digraph CFG {
+    charset="UTF-8";
+    rankdir=TB;
+    node [shape=box, fontname="Consolas"];
+    edge [fontname="Consolas"];
+    subgraph cluster_0 {
+        label="<module>";
+        f0n0 [label="ENTRY", shape=oval];
+        f0n1 [label="EXIT", shape=oval];
+        f0n2 [label="L4: def con_comentarios(x)", shape=box];
+        f0n3 [label="L14: def else_inutil(x)", shape=box];
+        f0n4 [label="L24: def hasta_negativo(datos)", shape=box];
+        f0n5 [label="L33: print(con_comentarios(4))", shape=box];
+        f0n6 [label="L34: print(else_inutil(5), else_inutil(0))", shape=box];
+        f0n7 [label="L35: hasta_negativo([1, 2, -1, 3])", shape=box];
+        f0n0 -> f0n2;
+        f0n2 -> f0n3;
+        f0n3 -> f0n4;
+        f0n4 -> f0n5;
+        f0n5 -> f0n6;
+        f0n6 -> f0n7;
+        f0n7 -> f0n1;
+    }
+    subgraph cluster_1 {
+        label="con_comentarios";
+        f1n0 [label="ENTRY", shape=oval];
+        f1n1 [label="EXIT", shape=oval];
+        f1n2 [label="L6: return x * 2", shape=box];
+        f1n3 [label="L7: print(\"muerto\")", shape=box, style=dashed, color="#dd3333"];
+        f1n4 [label="L10: for i in range(3)", shape=diamond, style=dashed, color="#dd3333"];
+        f1n5 [label="L11: print(i)", shape=box, style=dashed, color="#dd3333"];
+        f1n0 -> f1n2;
+        f1n2 -> f1n1 [label="return"];
+        f1n3 -> f1n4;
+        f1n4 -> f1n5 [label="True"];
+        f1n5 -> f1n4;
+        f1n4 -> f1n1 [label="False"];
+    }
+    subgraph cluster_2 {
+        label="else_inutil";
+        f2n0 [label="ENTRY", shape=oval];
+        f2n1 [label="EXIT", shape=oval];
+        f2n2 [label="L15: try", shape=box];
+        f2n3 [label="L16: return 10 / x", shape=box];
+        f2n4 [label="L17: except ZeroDivisionError", shape=box];
+        f2n5 [label="L18: print(\"division por cero\")", shape=box];
+        f2n6 [label="L20: print(\"nunca: el try siempre retorna\")", shape=box, style=dashed, color="#dd3333"];
+        f2n7 [label="L21: return 0", shape=box];
+        f2n0 -> f2n2;
+        f2n2 -> f2n3;
+        f2n3 -> f2n1 [label="return"];
+        f2n3 -> f2n4 [label="except ZeroDivisionError"];
+        f2n4 -> f2n5;
+        f2n6 -> f2n7;
+        f2n5 -> f2n7;
+        f2n7 -> f2n1 [label="return"];
+    }
+    subgraph cluster_3 {
+        label="hasta_negativo";
+        f3n0 [label="ENTRY", shape=oval];
+        f3n1 [label="EXIT", shape=oval];
+        f3n2 [label="L25: for d in datos", shape=diamond];
+        f3n3 [label="L26: if d < 0", shape=diamond];
+        f3n4 [label="L27: break", shape=box];
+        f3n5 [label="L28: print(\"muerto\")", shape=box, style=dashed, color="#dd3333"];
+        f3n6 [label="L29: print(d)", shape=box];
+        f3n7 [label="L30: print(\"fin\")", shape=box];
+        f3n0 -> f3n2;
+        f3n2 -> f3n3 [label="True"];
+        f3n3 -> f3n4 [label="True"];
+        f3n5 -> f3n6;
+        f3n3 -> f3n6 [label="False"];
+        f3n6 -> f3n2;
+        f3n2 -> f3n7 [label="False"];
+        f3n4 -> f3n7 [label="break"];
+        f3n7 -> f3n1;
+    }
+}

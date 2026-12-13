@@ -1,0 +1,90 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L4: def return_en_try(x)"]
+        f0n3["L14: def saltos_en_bucle(datos)"]
+        f0n4["L27: def anidados()"]
+        f0n5["L37: print(return_en_try(1))"]
+        f0n6["L38: print(return_en_try(-1))"]
+        f0n7["L39: saltos_en_bucle([5, -2, 0, 9])"]
+        f0n8["L40: print(anidados())"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n4
+        f0n4 --> f0n5
+        f0n5 --> f0n6
+        f0n6 --> f0n7
+        f0n7 --> f0n8
+        f0n8 --> f0n1
+    end
+    subgraph f1["return_en_try"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2["L5: try"]
+        f1n3{"L6: if x #62; 0"}
+        f1n4["L7: return #34;positivo#34;"]
+        f1n5["L8: print(#34;sigue#34;)"]
+        f1n6["L9: finally"]
+        f1n7["L10: print(#34;limpieza#34;)"]
+        f1n8["L11: return #34;fin#34;"]
+        f1n0 --> f1n2
+        f1n2 --> f1n3
+        f1n3 -->|"True"| f1n4
+        f1n3 -->|"False"| f1n5
+        f1n5 --> f1n6
+        f1n4 -->|"return"| f1n6
+        f1n6 --> f1n7
+        f1n7 -->|"return"| f1n1
+        f1n7 -->|"normal"| f1n8
+        f1n8 -->|"return"| f1n1
+    end
+    subgraph f2["saltos_en_bucle"]
+        f2n0(["ENTRY"])
+        f2n1(["EXIT"])
+        f2n2{"L15: for d in datos"}
+        f2n3["L16: try"]
+        f2n4{"L17: if d == 0"}
+        f2n5["L18: break"]
+        f2n6{"L19: if d #60; 0"}
+        f2n7["L20: continue"]
+        f2n8["L21: print(d)"]
+        f2n9["L22: finally"]
+        f2n10["L23: print(#34;revisado#34;, d)"]
+        f2n11["L24: print(#34;fin#34;)"]
+        f2n0 --> f2n2
+        f2n2 -->|"True"| f2n3
+        f2n3 --> f2n4
+        f2n4 -->|"True"| f2n5
+        f2n4 -->|"False"| f2n6
+        f2n6 -->|"True"| f2n7
+        f2n6 -->|"False"| f2n8
+        f2n8 --> f2n9
+        f2n5 -->|"break"| f2n9
+        f2n7 -->|"continue"| f2n9
+        f2n9 --> f2n10
+        f2n10 -->|"continue / normal"| f2n2
+        f2n2 -->|"False"| f2n11
+        f2n10 -->|"break"| f2n11
+        f2n11 --> f2n1
+    end
+    subgraph f3["anidados"]
+        f3n0(["ENTRY"])
+        f3n1(["EXIT"])
+        f3n2["L28: try"]
+        f3n3["L29: try"]
+        f3n4["L30: return #34;valor#34;"]
+        f3n5["L31: finally"]
+        f3n6["L32: print(#34;interno#34;)"]
+        f3n7["L33: finally"]
+        f3n8["L34: print(#34;externo#34;)"]
+        f3n0 --> f3n2
+        f3n2 --> f3n3
+        f3n3 --> f3n4
+        f3n4 -->|"return"| f3n5
+        f3n5 --> f3n6
+        f3n6 -->|"return"| f3n7
+        f3n7 --> f3n8
+        f3n8 -->|"return"| f3n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

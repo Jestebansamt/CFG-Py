@@ -1,0 +1,59 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L2: import math"]
+        f0n3["L5: def area(radio)"]
+        f0n4["L11: class Cuenta"]
+        f0n5["L19: def externa()"]
+        f0n6["L27: area(2)"]
+        f0n7["L28: Cuenta().depositar(50)"]
+        f0n8["L29: externa()"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n4
+        f0n4 --> f0n5
+        f0n5 --> f0n6
+        f0n6 --> f0n7
+        f0n7 --> f0n8
+        f0n8 --> f0n1
+    end
+    subgraph f1["area"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2["L6: cuadrado = radio #42;#42; 2"]
+        f1n3["L7: resultado = math.pi #42; cuadrado"]
+        f1n4["L8: print(round(resultado, 2))"]
+        f1n0 --> f1n2
+        f1n2 --> f1n3
+        f1n3 --> f1n4
+        f1n4 --> f1n1
+    end
+    subgraph f2["Cuenta.depositar"]
+        f2n0(["ENTRY"])
+        f2n1(["EXIT"])
+        f2n2["L15: self.saldo = self.saldo + valor"]
+        f2n3["L16: print(#34;saldo#34;, self.saldo)"]
+        f2n0 --> f2n2
+        f2n2 --> f2n3
+        f2n3 --> f2n1
+    end
+    subgraph f3["externa"]
+        f3n0(["ENTRY"])
+        f3n1(["EXIT"])
+        f3n2["L20: def interna()"]
+        f3n3["L23: print(#34;externa#34;)"]
+        f3n4["L24: interna()"]
+        f3n0 --> f3n2
+        f3n2 --> f3n3
+        f3n3 --> f3n4
+        f3n4 --> f3n1
+    end
+    subgraph f4["externa.interna"]
+        f4n0(["ENTRY"])
+        f4n1(["EXIT"])
+        f4n2["L21: print(#34;interna#34;)"]
+        f4n0 --> f4n2
+        f4n2 --> f4n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

@@ -1,0 +1,90 @@
+digraph CFG {
+    charset="UTF-8";
+    rankdir=TB;
+    node [shape=box, fontname="Consolas"];
+    edge [fontname="Consolas"];
+    subgraph cluster_0 {
+        label="<module>";
+        f0n0 [label="ENTRY", shape=oval];
+        f0n1 [label="EXIT", shape=oval];
+        f0n2 [label="L4: def tras_return(x)", shape=box];
+        f0n3 [label="L10: def tras_break(datos)", shape=box];
+        f0n4 [label="L18: def tras_continue(datos)", shape=box];
+        f0n5 [label="L26: def ambas_ramas(x)", shape=box];
+        f0n6 [label="L34: print(tras_return(1))", shape=box];
+        f0n7 [label="L35: print(tras_break([1, 2]))", shape=box];
+        f0n8 [label="L36: print(tras_continue([1, 2]))", shape=box];
+        f0n9 [label="L37: print(ambas_ramas(0))", shape=box];
+        f0n0 -> f0n2;
+        f0n2 -> f0n3;
+        f0n3 -> f0n4;
+        f0n4 -> f0n5;
+        f0n5 -> f0n6;
+        f0n6 -> f0n7;
+        f0n7 -> f0n8;
+        f0n8 -> f0n9;
+        f0n9 -> f0n1;
+    }
+    subgraph cluster_1 {
+        label="tras_return";
+        f1n0 [label="ENTRY", shape=oval];
+        f1n1 [label="EXIT", shape=oval];
+        f1n2 [label="L5: return x + 1", shape=box];
+        f1n3 [label="L6: print(\"nunca 1\")", shape=box, style=dashed, color="#dd3333"];
+        f1n4 [label="L7: print(\"nunca 2\")", shape=box, style=dashed, color="#dd3333"];
+        f1n0 -> f1n2;
+        f1n2 -> f1n1 [label="return"];
+        f1n3 -> f1n4;
+        f1n4 -> f1n1;
+    }
+    subgraph cluster_2 {
+        label="tras_break";
+        f2n0 [label="ENTRY", shape=oval];
+        f2n1 [label="EXIT", shape=oval];
+        f2n2 [label="L11: for d in datos", shape=diamond];
+        f2n3 [label="L12: print(d)", shape=box];
+        f2n4 [label="L13: break", shape=box];
+        f2n5 [label="L14: print(\"nunca\")", shape=box, style=dashed, color="#dd3333"];
+        f2n6 [label="L15: return len(datos)", shape=box];
+        f2n0 -> f2n2;
+        f2n2 -> f2n3 [label="True"];
+        f2n3 -> f2n4;
+        f2n5 -> f2n2;
+        f2n2 -> f2n6 [label="False"];
+        f2n4 -> f2n6 [label="break"];
+        f2n6 -> f2n1 [label="return"];
+    }
+    subgraph cluster_3 {
+        label="tras_continue";
+        f3n0 [label="ENTRY", shape=oval];
+        f3n1 [label="EXIT", shape=oval];
+        f3n2 [label="L19: for d in datos", shape=diamond];
+        f3n3 [label="L20: continue", shape=box];
+        f3n4 [label="L21: if d > 0", shape=diamond, style=dashed, color="#dd3333"];
+        f3n5 [label="L22: print(\"nunca\")", shape=box, style=dashed, color="#dd3333"];
+        f3n6 [label="L23: return len(datos)", shape=box];
+        f3n0 -> f3n2;
+        f3n2 -> f3n3 [label="True"];
+        f3n3 -> f3n2 [label="continue"];
+        f3n4 -> f3n5 [label="True"];
+        f3n5 -> f3n2;
+        f3n4 -> f3n2 [label="False"];
+        f3n2 -> f3n6 [label="False"];
+        f3n6 -> f3n1 [label="return"];
+    }
+    subgraph cluster_4 {
+        label="ambas_ramas";
+        f4n0 [label="ENTRY", shape=oval];
+        f4n1 [label="EXIT", shape=oval];
+        f4n2 [label="L27: if x > 0", shape=diamond];
+        f4n3 [label="L28: return \"positivo\"", shape=box];
+        f4n4 [label="L30: return \"no positivo\"", shape=box];
+        f4n5 [label="L31: print(\"nunca\")", shape=box, style=dashed, color="#dd3333"];
+        f4n0 -> f4n2;
+        f4n2 -> f4n3 [label="True"];
+        f4n3 -> f4n1 [label="return"];
+        f4n2 -> f4n4 [label="False"];
+        f4n4 -> f4n1 [label="return"];
+        f4n5 -> f4n1;
+    }
+}

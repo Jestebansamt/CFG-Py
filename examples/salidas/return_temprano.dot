@@ -1,0 +1,35 @@
+digraph CFG {
+    charset="UTF-8";
+    rankdir=TB;
+    node [shape=box, fontname="Consolas"];
+    edge [fontname="Consolas"];
+    subgraph cluster_0 {
+        label="<module>";
+        f0n0 [label="ENTRY", shape=oval];
+        f0n1 [label="EXIT", shape=oval];
+        f0n2 [label="L4: def dividir(a, b)", shape=box];
+        f0n3 [label="L12: print(dividir(6, 3))", shape=box];
+        f0n4 [label="L13: print(dividir(1, 0))", shape=box];
+        f0n0 -> f0n2;
+        f0n2 -> f0n3;
+        f0n3 -> f0n4;
+        f0n4 -> f0n1;
+    }
+    subgraph cluster_1 {
+        label="dividir";
+        f1n0 [label="ENTRY", shape=oval];
+        f1n1 [label="EXIT", shape=oval];
+        f1n2 [label="L5: if b == 0", shape=diamond];
+        f1n3 [label="L6: print(\"no se puede\")", shape=box];
+        f1n4 [label="L7: return None", shape=box];
+        f1n5 [label="L8: cociente = a / b", shape=box];
+        f1n6 [label="L9: return cociente", shape=box];
+        f1n0 -> f1n2;
+        f1n2 -> f1n3 [label="True"];
+        f1n3 -> f1n4;
+        f1n4 -> f1n1 [label="return"];
+        f1n2 -> f1n5 [label="False"];
+        f1n5 -> f1n6;
+        f1n6 -> f1n1 [label="return"];
+    }
+}

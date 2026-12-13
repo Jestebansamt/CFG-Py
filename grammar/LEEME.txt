@@ -1,0 +1,8 @@
+Gramatica Python 3 de antlr/grammars-v4, carpeta python/python3
+Commit: 390540080ace0921b04cb51532f9c1e9aec7ebb9
+
+Cambios respecto al original:
+1. Python3Lexer.g4 y Python3Parser.g4 ya pasaron por transformGrammar.py (el script
+   oficial del target Python, que cambia "this." por "self.").
+2. Python3LexerBase.py usa un import relativo, porque se copia al paquete
+   cfgpy.generated.

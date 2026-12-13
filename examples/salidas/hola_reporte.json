@@ -1,0 +1,21 @@
+{
+  "archivo": "hola.py",
+  "funciones": [
+    {
+      "nombre": "<module>",
+      "linea": null,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "clasificar",
+      "linea": 4,
+      "complejidad": 6,
+      "decisiones": 5,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    }
+  ]
+}

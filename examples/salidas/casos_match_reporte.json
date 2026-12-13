@@ -1,0 +1,21 @@
+{
+  "archivo": "casos_match.py",
+  "funciones": [
+    {
+      "nombre": "<module>",
+      "linea": null,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "describir",
+      "linea": 4,
+      "complejidad": 3,
+      "decisiones": 2,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    }
+  ]
+}

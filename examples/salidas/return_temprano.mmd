@@ -1,0 +1,29 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L4: def dividir(a, b)"]
+        f0n3["L12: print(dividir(6, 3))"]
+        f0n4["L13: print(dividir(1, 0))"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n4
+        f0n4 --> f0n1
+    end
+    subgraph f1["dividir"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2{"L5: if b == 0"}
+        f1n3["L6: print(#34;no se puede#34;)"]
+        f1n4["L7: return None"]
+        f1n5["L8: cociente = a / b"]
+        f1n6["L9: return cociente"]
+        f1n0 --> f1n2
+        f1n2 -->|"True"| f1n3
+        f1n3 --> f1n4
+        f1n4 -->|"return"| f1n1
+        f1n2 -->|"False"| f1n5
+        f1n5 --> f1n6
+        f1n6 -->|"return"| f1n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

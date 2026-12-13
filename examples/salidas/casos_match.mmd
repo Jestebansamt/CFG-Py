@@ -1,0 +1,36 @@
+flowchart TD
+    subgraph f0["#60;module#62;"]
+        f0n0(["ENTRY"])
+        f0n1(["EXIT"])
+        f0n2["L4: def describir(valor)"]
+        f0n3["L15: describir(0)"]
+        f0n4["L16: describir([1, 1])"]
+        f0n5["L17: describir(#34;x#34;)"]
+        f0n0 --> f0n2
+        f0n2 --> f0n3
+        f0n3 --> f0n4
+        f0n4 --> f0n5
+        f0n5 --> f0n1
+    end
+    subgraph f1["describir"]
+        f1n0(["ENTRY"])
+        f1n1(["EXIT"])
+        f1n2["L5: match valor"]
+        f1n3{"L6: case 0"}
+        f1n4["L7: print(#34;cero#34;)"]
+        f1n5{"L8: case [a, b] if a == b"}
+        f1n6["L9: print(#34;par de iguales#34;)"]
+        f1n7["L11: print(#34;otro#34;)"]
+        f1n8["L12: print(#34;fin#34;)"]
+        f1n0 --> f1n2
+        f1n2 --> f1n3
+        f1n3 -->|"True"| f1n4
+        f1n3 -->|"False"| f1n5
+        f1n5 -->|"True"| f1n6
+        f1n5 -->|"False"| f1n7
+        f1n4 --> f1n8
+        f1n6 --> f1n8
+        f1n7 --> f1n8
+        f1n8 --> f1n1
+    end
+    classDef inalcanzable stroke:#d33,stroke-width:2px,stroke-dasharray:5 5

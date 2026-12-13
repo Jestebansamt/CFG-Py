@@ -1,0 +1,73 @@
+{
+  "archivo": "codigo_muerto.py",
+  "funciones": [
+    {
+      "nombre": "<module>",
+      "linea": null,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "tras_return",
+      "linea": 4,
+      "complejidad": 1,
+      "decisiones": 0,
+      "inalcanzables": [
+        {
+          "linea": 6,
+          "texto": "print(\"nunca 1\")"
+        },
+        {
+          "linea": 7,
+          "texto": "print(\"nunca 2\")"
+        }
+      ],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "tras_break",
+      "linea": 10,
+      "complejidad": 2,
+      "decisiones": 1,
+      "inalcanzables": [
+        {
+          "linea": 14,
+          "texto": "print(\"nunca\")"
+        }
+      ],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "tras_continue",
+      "linea": 18,
+      "complejidad": 2,
+      "decisiones": 1,
+      "inalcanzables": [
+        {
+          "linea": 21,
+          "texto": "if d > 0"
+        },
+        {
+          "linea": 22,
+          "texto": "print(\"nunca\")"
+        }
+      ],
+      "caminos_sin_return": []
+    },
+    {
+      "nombre": "ambas_ramas",
+      "linea": 26,
+      "complejidad": 2,
+      "decisiones": 1,
+      "inalcanzables": [
+        {
+          "linea": 31,
+          "texto": "print(\"nunca\")"
+        }
+      ],
+      "caminos_sin_return": []
+    }
+  ]
+}
